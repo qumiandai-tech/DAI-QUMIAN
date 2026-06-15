@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVIDIA GTC 2026 专题发布会 - AI革命与专业融合未来</title>
+    <style>
+        :root {
+            --nvidia-green: #76B900;
+            --nvidia-green-glow: rgba(118, 185, 0, 0.4);
+            --bg-darker: #000000;
+            --bg-dark: #0b0b0b;
+            --bg-card: #141414;
+            --bg-card-hover: #1c1c1c;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --sidebar-width: 260px;
+            --border-color: #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-darker);
+            color: var(--text-main);
+            font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            display: flex;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: rgba(11, 11, 11, 0.85);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--nvidia-green);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--nvidia-green);
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .nav-menu {
+            list-style: none;
+            margin-top: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .nav-menu::-webkit-scrollbar {
+            width: 3px;
+        }
+        .nav-menu::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-left: 2px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--nvidia-green);
+            background: rgba(118, 185, 0, 0.08);
+            border-left-color: var(--nvidia-green);
+            padding-left: 16px;
+            text-shadow: 0 0 8px var(--nvidia-green-glow);
+        }
+
+        .sidebar-footer {
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            font-size: 11px;
+            color: #555;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 100px 10% 80px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            background: var(--bg-dark);
+        }
+
+        .section:nth-child(even) {
+            background: var(--bg-darker);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 30%, var(--nvidia-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--nvidia-green);
+            margin: 15px auto 0 auto;
+            box-shadow: 0 0 8px var(--nvidia-green);
+        }
+
+        .container-center {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .card-gtc {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .card-gtc:hover {
+            transform: translateY(-5px);
+            border-color: var(--nvidia-green);
+            box-shadow: 0 10px 30px rgba(118, 185, 0, 0.15);
+        }
+
+        .gtc-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: #222;
+        }
+
+        #hero {
+            background: radial-gradient(circle at center, rgba(118, 185, 0, 0.15) 0%, var(--bg-darker) 70%);
+            height: 100vh;
+            padding: 0;
+            text-align: center;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .hero-glow-title {
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #ffffff 40%, #888888 70%, var(--nvidia-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulseGlow 4s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 20px rgba(118, 185, 0, 0.1); }
+            100% { text-shadow: 0 0 40px rgba(118, 185, 0, 0.4); }
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        .btn-gtc {
+            background: var(--nvidia-green);
+            color: #000;
+            font-weight: bold;
+            padding: 14px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--nvidia-green-glow);
+            display: inline-block;
+        }
+        .btn-gtc:hover {
+            background: #fff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .logo-wall-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+        .logo-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            color: #888;
+            transition: all 0.3s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .logo-item:hover, .logo-item.active {
+            color: var(--nvidia-green);
+            background: rgba(118, 185, 0, 0.05);
+            border-color: var(--nvidia-green);
+            box-shadow: 0 0 15px rgba(118, 185, 0, 0.1);
+        }
+
+        .logo-detail-panel {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px 35px;
+            margin-top: 25px;
+            text-align: left;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            display: none;
+        }
+        .logo-detail-panel.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            border-color: rgba(118, 185, 0, 0.3);
+        }
+
+        .jensen-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+        }
+        .jensen-quote {
+            font-size: 22px;
+            line-height: 1.6;
+            font-style: italic;
+            border-left: 4px solid var(--nvidia-green);
+            padding-left: 20px;
+            margin-bottom: 20px;
+            color: #eee;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-color);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -1px;
+        }
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            right: -6px;
+            background-color: var(--bg-darker);
+            border: 2px solid var(--nvidia-green);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 8px var(--nvidia-green);
+        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -6px; }
+        .timeline-content {
+            padding: 20px;
+            background: var(--bg-card);
+            position: relative;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 700px;
+        }
+        .pyramid-layer {
+            margin: 5px 0;
+            padding: 18px;
+            text-align: center;
+            background: linear-gradient(90deg, rgba(118, 185, 0, 0.1), rgba(118, 185, 0, 0.25));
+            border: 1px solid var(--nvidia-green);
+            border-radius: 6px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .pyramid-layer:hover {
+            box-shadow: 0 0 20px var(--nvidia-green-glow);
+            transform: scale(1.02);
+            background: linear-gradient(90deg, rgba(118, 185, 0, 0.2), rgba(118, 185, 0, 0.4));
+        }
+        .layer-1 { width: 40%; }
+        .layer-2 { width: 55%; }
+        .layer-3 { width: 70%; }
+        .layer-4 { width: 85%; }
+        .layer-5 { width: 100%; }
+
+        .stat-number {
+            font-size: 54px;
+            font-weight: bold;
+            color: var(--nvidia-green);
+            margin-bottom: 10px;
+            font-family: monospace;
+            text-shadow: 0 0 10px var(--nvidia-green-glow);
+        }
+
+        .hbm-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 30px;
+            position: relative;
+        }
+        .flow-node {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            width: 28%;
+            z-index: 2;
+        }
+        .flow-arrow {
+            flex-grow: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--nvidia-green), transparent);
+            position: relative;
+            margin: 0 10px;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0; top: -4px;
+            width: 10px; height: 10px;
+            border-top: 2px solid var(--nvidia-green);
+            border-right: 2px solid var(--nvidia-green);
+            transform: rotate(45deg);
+        }
+        .pulse-line {
+            position: absolute;
+            width: 20px; height: 100%;
+            background: var(--nvidia-green);
+            filter: blur(4px);
+            animation: flowMove 2s infinite linear;
+            top: 0; left: 0;
+            opacity: 0.6;
+        }
+        @keyframes flowMove {
+            0% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        .profit-chart {
+            width: 100%;
+            background: #111;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+        }
+        .profit-bar-wrapper {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .profit-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .profit-bar-container {
+            background: #222;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .profit-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #444, var(--nvidia-green));
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.3, 1);
+            box-shadow: 0 0 10px var(--nvidia-green-glow);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .expandable-card {
+            cursor: pointer;
+        }
+        .expandable-card.active {
+            border-color: var(--nvidia-green);
+            background: rgba(118, 185, 0, 0.05);
+            box-shadow: 0 0 15px rgba(118, 185, 0, 0.15);
+        }
+        .click-hint {
+            font-size: 12px;
+            color: var(--nvidia-green);
+            margin-top: 15px;
+            text-align: right;
+            opacity: 0.8;
+            font-weight: bold;
+        }
+        .expand-panel {
+            width: 100%;
+            background: rgba(118, 185, 0, 0.05);
+            border: 1px solid var(--nvidia-green);
+            border-radius: 12px;
+            padding: 25px 35px;
+            margin-top: 25px;
+            text-align: left;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            display: none;
+        }
+        .expand-panel.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .wrapper { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border-color); padding: 15px; }
+            .main-content { margin-left: 0; width: 100%; }
+            .jensen-layout { grid-template-columns: 1fr; }
+            .timeline::after { left: 20px; }
+            .timeline-container { width: 100%; padding-left: 50px; padding-right: 0; }
+            .timeline-container.right { left: 0; }
+            .timeline-container::after { left: 14px; }
+            .logo-wall-grid { grid-template-columns: repeat(2, 1fr); }
+            .hbm-flow { flex-direction: column; gap: 20px; }
+            .flow-node { width: 100%; }
+            .flow-arrow { height: 30px; width: 2px; margin: 10px 0; background: linear-gradient(180deg, var(--nvidia-green), transparent); }
+            .flow-arrow::after { top: auto; bottom: 0; right: -4px; transform: rotate(135deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <div class="wrapper">
+        <nav class="sidebar">
+            <div>
+                <div class="logo-area">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">NVIDIA GTC 2026</div>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#hero" class="nav-link active">01. 极智之巅 (Hero)</a></li>
+                    <li class="nav-item"><a href="#logo-wall" class="nav-link">02. 全球生态 (生态详情)</a></li>
+                    <li class="nav-item"><a href="#jensen" class="nav-link">03. 领航视角 (黄仁勋专区)</a></li>
+                    <li class="nav-item"><a href="#timeline" class="nav-link">04. 变革车轮 (AI时间轴)</a></li>
+                    <li class="nav-item"><a href="#pyramid" class="nav-link">05. 算力图腾 (五层金字塔)</a></li>
+                    <li class="nav-item"><a href="#stats" class="nav-link">06. 智算数能 (数据统计)</a></li>
+                    <li class="nav-item"><a href="#hbm-logic" class="nav-link">07. 速度极限 (HBM爆发)</a></li>
+                    <li class="nav-item"><a href="#profit" class="nav-link">08. 价值重构 (利润分配)</a></li>
+                    <li class="nav-item"><a href="#china-opp" class="nav-link">09. 东方风来 (中国机遇)</a></li>
+                    <li class="nav-item"><a href="#japanese-ai" class="nav-link">10. 语言之桥 (日语与AI)</a></li>
+                    <li class="nav-item"><a href="#footer-sec" class="nav-link">11. 极智未来 (尾声致谢)</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                © 2026 GTC Presentation Platform
+            </div>
+        </nav>
+
+        <main class="main-content">
+
+            <section id="hero" class="section">
+                <div class="hero-video-bg"></div>
+                <div class="container-center">
+                    <h1 class="hero-glow-title">NVIDIA GTC 2026<br>重新定义计算的明天</h1>
+                    <p class="hero-subtitle">加速计算已成现实，生成式AI正全方位重塑工业、科学与人文生态。欢迎来到万物智能的全新纪元。</p>
+                    <a href="#logo-wall" class="btn-gtc">开启探索之旅</a>
+                </div>
+            </section>
+
+            <section id="logo-wall" class="section">
+                <h2 class="section-title reveal">02. 全球顶级产业生态</h2>
+                <div class="container-center reveal">
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">点击下方企业Logo，即可查看其在全栈AI时代扮演的核心生态角色</p>
+                    <div class="logo-wall-grid">
+                        <div class="logo-item" data-title="NVIDIA Ecosystem" data-desc="全球加速计算与AI工厂的奠基者。通过提供高度集成的 Blackwell 架构 GPU、高带宽 NVLink 互联技术、以及坚不可摧的 CUDA 软硬件生态底座，独占全球智算核心硬件市场及高额利润流向。">NVIDIA</div>
+                        <div class="logo-item" data-title="OpenAI" data-desc="大语言模型（LLM）与通用人工智能（AGI）时代的绝对领跑者。凭借 GPT 系列基座模型、多模态 Sora 视频生成系统及智能体集群，颠覆了全行业的人机交互范式，位于AI产业链五层金字塔的顶端应用核心。">OpenAI</div>
+                        <div class="logo-item" data-title="Microsoft Azure" data-desc="AI时代最坚定的公有云算力总盟友。通过与 OpenAI 达成深度独家战略合伙，将万卡超级算力集群深度整合进 Azure 智能云，并全量赋能 Microsoft 365 Copilot 商业化终端生态。">Microsoft</div>
+                        <div class="logo-item" data-title="Google Cloud" data-desc="具备完备全栈自研能力的科技巨鳄。不仅开发了比肩 GPT 架构的 Gemini 多模态原生大模型，还拥有完全独立于传统 GPU 之外的自主算力集群——TPU（张量处理器）生态，在底层芯片多元化上具有绝佳优势。">Google Cloud</div>
+                        <div class="logo-item" data-title="AWS" data-desc="全球市场份额最大的云计算巨头。在AI浪潮中提供极其弹性的基础设施，自研 Trainium 和 Inferentia 核心芯片，并通过 Amazon Bedrock 平台一站式汇聚全球顶级开源与商业模型，赋予企业极致敏捷的部署路径。">AWS</div>
+                        <div class="logo-item" data-title="Meta AI" data-desc="全球开源AI普惠生态的超级先锋。坚持将顶尖的 Llama 系列大模型完全开源，彻底击碎了闭源大模型的技术垄断，使得数以百万计的本土化微调、垂直行业模型及个人开发者能低门槛共享AI技术红利。">Meta AI</div>
+                        <div class="logo-item" data-title="TSMC (台积电)" data-desc="全球前沿硬科技的绝对咽喉。作为顶级硬核半导体的唯一代工霸主，台积电凭借垄断性的 3nm/2nm 先进制程，以及独创的 CoWoS 先进封装技术，100% 承接了 NVIDIA Blackwell、AMD 及各类自研加速芯片的落地生产。">TSMC</div>
+                        <div class="logo-item" data-title="ASML" data-desc="现代半导体工业皇冠上的明珠。作为全球唯一的超高端 EUV（极紫外光刻机）供应商，直接卡住了所有 AI 算力芯片走向更高晶体管密度、更低微米级封装的底层物理命脉，是现代科技金字塔最底层的强基力量。">ASML</div>
+                    </div>
+
+                    <div id="logo-detail" class="logo-detail-panel card-gtc">
+                        <h3 id="detail-title" style="color: var(--nvidia-green); margin-bottom: 12px; font-size: 18px;"></h3>
+                        <p id="detail-desc" style="color: #e0e0e0; font-size: 14px; line-height: 1.7;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="jensen" class="section">
+                <h2 class="section-title reveal">03. 领航者视角 / Jensen Huang</h2>
+                <div class="container-center reveal">
+                    <div class="jensen-layout">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="NVIDIA 核心算力呈现" class="gtc-image" style="height: 300px;">
+                        </div>
+                        <div>
+                            <div class="jensen-quote">计算机行业正在经历双重转型：加速计算和生成式人工智能。</div>
+                            <p style="color: var(--text-muted); line-height: 1.8; text-align: left;">
+                                黄仁勋强调，传统的通用计算已经触及功耗与效能的物理天花板。未来的每一个数据中心都将是 AI 工厂，全天候不间断地生产高价值的数字智力资本。这不仅是一场硬件革命，更是人类认知工具的跃迁。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="timeline" class="section">
+                <h2 class="section-title reveal">04. AI 革命波澜史诗</h2>
+                <div class="timeline reveal">
+                    <div class="timeline-container left">
+                        <div class="timeline-content">
+                            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=400&q=80" alt="深度学习黎明" class="gtc-image" style="height: 120px;">
+                            <h3 style="color: var(--nvidia-green);">2012 / 深度学习黎明</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">AlexNet惊艳世界，算力与深层卷积网络首次结合，引爆现代AI浪潮。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container right">
+                        <div class="timeline-content">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80" alt="统一架构诞生" class="gtc-image" style="height: 120px;">
+                            <h3 style="color: var(--nvidia-green);">2017 / 统一架构诞生</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Transformer架构横空出世，彻底改变了自然语言处理（NLP）与序列建模的范式。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container left">
+                        <div class="timeline-content">
+                            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=400&q=80" alt="大模型爆发" class="gtc-image" style="height: 120px;">
+                            <h3 style="color: var(--nvidia-green);">2022-2023 / 生成式爆发</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">ChatGPT与GPT-4相继发布，大语言模型（LLM）实现涌现能力，全球进入AGI前夜。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container right">
+                        <div class="timeline-content">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=400&q=80" alt="具身智能" class="gtc-image" style="height: 120px;">
+                            <h3 style="color: var(--nvidia-green);">2025-2026 / 物理智能与具身智能</h3>
+                            <p style="font-size: 13px; color: var(--text-muted); margin-top: 5px;">Blackwell与下一代微架构让百万卡级算力集群化，AI走向物理世界，机器人与多模态完美融合。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pyramid" class="section">
+                <h2 class="section-title reveal">05. 全球 AI 产业五层金字塔</h2>
+                <div class="container-center reveal">
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">纵观全产业链架构，看清技术沉淀与商业化脉络</p>
+                    <div class="pyramid-container">
+                        <div class="pyramid-layer layer-1"><strong>第 5 层：行业终端应用 (SaaS/端侧AI)</strong></div>
+                        <div class="pyramid-layer layer-2"><strong>第 4 层：微调、RAG与开发工具链</strong></div>
+                        <div class="pyramid-layer layer-3"><strong>第 3 层：基础大模型 (Foundation Models)</strong></div>
+                        <div class="pyramid-layer layer-4"><strong>第 2 层：智算基础设施 (Cloud/Data Centers)</strong></div>
+                        <div class="pyramid-layer layer-5"><strong>第 1 层：核心芯片与硬科技 (GPU/HBM/光模块)</strong></div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="产业数据看板" class="gtc-image" style="max-width: 700px; margin-top: 30px; height: 220px;">
+                </div>
+            </section>
+
+            <section id="stats" class="section">
+                <h2 class="section-title reveal">06. 震撼行业的智算数据</h2>
+                <div class="container-center reveal">
+                    <div class="grid-layout">
+                        <div class="card-gtc" style="text-align: center;">
+                            <div class="stat-number" data-target="100">0</div>
+                            <p style="color: var(--text-muted);">计算能效比 10 年间提升倍数</p>
+                        </div>
+                        <div class="card-gtc" style="text-align: center;">
+                            <div class="stat-number" data-target="580">0</div>
+                            <p style="color: var(--text-muted);">全球顶级AI超算集群带宽 (TB/s)</p>
+                        </div>
+                        <div class="card-gtc" style="text-align: center;">
+                            <div class="stat-number" data-target="2500">0</div>
+                            <p style="color: var(--text-muted);">大模型上下文吞吐量提升 (%)</p>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="降本曲线走势" class="gtc-image" style="margin-top: 20px; height: 240px;">
+                </div>
+            </section>
+
+            <section id="hbm-logic" class="section">
+                <h2 class="section-title reveal">07. HBM (高带宽内存) 爆发逻辑</h2>
+                <div class="container-center reveal">
+                    <p style="color: var(--text-muted); text-align: left; max-width: 800px; margin-bottom: 20px;">
+                        在大模型训练中，内存墙是限制GPU性能发挥的致命瓶颈。传统DDR内存带宽严重不足，导致GPU频繁处于饥饿等待状态。HBM通过TSV（硅通孔）技术进行3D堆叠，实现超千GB/s的吞吐速度。
+                    </p>
+                    
+                    <div class="hbm-flow">
+                        <div class="flow-node">
+                            <h4 style="color: var(--nvidia-green); margin-bottom: 10px;">处理器核心 (GPU Core)</h4>
+                            <p style="font-size: 12px; color: var(--text-muted);">超高并发吞吐计算，对数据渴求度极高</p>
+                        </div>
+                        <div class="flow-arrow">
+                            <div class="pulse-line"></div>
+                        </div>
+                        <div class="flow-node">
+                            <h4 style="color: #ff3333; margin-bottom: 10px;">经典内存瓶颈墙</h4>
+                            <p style="font-size: 12px; color: var(--text-muted);">传统DDR5总线窄，数据传输延迟大、产生塞车</p>
+                        </div>
+                        <div class="flow-arrow">
+                            <div class="pulse-line"></div>
+                        </div>
+                        <div class="flow-node">
+                            <h4 style="color: var(--nvidia-green); margin-bottom: 10px;">HBM3e / HBM4 解决方案</h4>
+                            <p style="font-size: 12px; color: var(--text-muted);">微米级超宽多通道，突破延迟，释放100%算力</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout" style="margin-top: 40px;">
+                        <div class="card-gtc expandable-card" data-title="科普：HBM 3D硅通孔堆叠构造" data-desc="TSV（硅通孔）技术是将多层DRAM内存芯片垂直堆叠起来，并通过穿透硅晶圆的微小导电孔将它们连接。相比传统在平面上平铺排列内存，这种立体堆叠极大缩短了数据传输距离，从而实现了惊人的超高带宽（TB/s级别）和极低功耗，它是当前突破AI算力极限的核心物理基石。">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80" alt="微芯片特征" class="gtc-image" style="height: 160px; margin-bottom: 0;">
+                            <p style="font-size:14px; color:#fff; text-align:center; margin-top:15px; font-weight:bold;">HBM 3D硅通孔堆叠构造</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                        <div class="card-gtc expandable-card" data-title="科普：CoWoS高级晶圆级封装映射" data-desc="CoWoS（Chip-on-Wafer-on-Substrate）是台积电的2.5D/3D先进封装技术。它将GPU计算核心和HBM高带宽内存芯片一起放置在同一个极其精密的硅中介层（Interposer）上，实现超高密度的引脚互联。目前顶级AI芯片（如H100、B200）的量产完全依赖于这种高级封装技术。">
+                            <img src="https://images.unsplash.com/photo-1591453089816-0fbb971b454c?auto=format&fit=crop&w=500&q=80" alt="先进封装" class="gtc-image" style="height: 160px; margin-bottom: 0;">
+                            <p style="font-size:14px; color:#fff; text-align:center; margin-top:15px; font-weight:bold;">CoWoS高级晶圆级封装映射</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                    </div>
+                    <div class="expand-panel">
+                        <h3 class="panel-title" style="color: var(--nvidia-green); margin-bottom: 12px; font-size: 18px;"></h3>
+                        <p class="panel-desc" style="color: #e0e0e0; font-size: 14px; line-height: 1.7;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profit" class="section">
+                <h2 class="section-title reveal">08. 产业价值与利润重构</h2>
+                <div class="container-center reveal">
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">当前AI掘金时代的利润流向与分配规律（数据来源：产业分析）</p>
+                    <div class="profit-chart">
+                        <div class="profit-bar-wrapper">
+                            <div class="profit-labels">
+                                <span>核心硬件供应商 (NVIDIA/TSMC/SK Hynix)</span>
+                                <span style="color: var(--nvidia-green); font-weight: bold;">~ 65% 利润捕获</span>
+                            </div>
+                            <div class="profit-bar-container">
+                                <div class="profit-bar-fill" data-width="65%"></div>
+                            </div>
+                        </div>
+                        <div class="profit-bar-wrapper">
+                            <div class="profit-labels">
+                                <span>公有云算力基础设施 (Azure/AWS/Google Cloud)</span>
+                                <span style="color: var(--nvidia-green); font-weight: bold;">~ 20% 利润捕获</span>
+                            </div>
+                            <div class="profit-bar-container">
+                                <div class="profit-bar-fill" data-width="20%"></div>
+                            </div>
+                        </div>
+                        <div class="profit-bar-wrapper">
+                            <div class="profit-labels">
+                                <span>模型层与垂直应用 (OpenAI/Midjourney/企业级SaaS)</span>
+                                <span style="color: var(--nvidia-green); font-weight: bold;">~ 15% 利润捕获</span>
+                            </div>
+                            <div class="profit-bar-container">
+                                <div class="profit-bar-fill" data-width="15%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-layout" style="margin-top: 30px;">
+                        <div class="card-gtc expandable-card" data-title="科普：硬件与软件高毛利解析" data-desc="当前AI产业呈现倒金字塔的利润分配模式。由于底层算力芯片极度稀缺，NVIDIA等硬件和制程提供商享受着极高的定价权和超过70%的毛利率。相反，处于最上层应用端的软件企业，为了维持模型运转需要持续支付高昂的API调用和算力成本，导致其毛利率往往低于传统互联网SaaS企业。">
+                            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=500&q=80" alt="高毛利解析" class="gtc-image">
+                            <h4 style="color: var(--nvidia-green); margin-bottom: 10px;">硬件与软件高毛利解析</h4>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                        <div class="card-gtc expandable-card" data-title="科普：资本支出(CapEx)图谱" data-desc="根据微软、谷歌、Meta等硅谷科技巨头发布的最新财报数据，其核心资本开支（CapEx）正在呈指数级向AI算力基础设施倾斜。为了在即将到来的AGI（通用人工智能）时代不被淘汰，不计成本地扩建数据中心、囤积GPU算力卡，已经成为当前全球科技巨头最核心的战略共识。">
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80" alt="资本开支图谱" class="gtc-image">
+                            <h4 style="color: var(--nvidia-green); margin-bottom: 10px;">资本支出(CapEx)图谱</h4>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                    </div>
+                    <div class="expand-panel">
+                        <h3 class="panel-title" style="color: var(--nvidia-green); margin-bottom: 12px; font-size: 18px;"></h3>
+                        <p class="panel-desc" style="color: #e0e0e0; font-size: 14px; line-height: 1.7;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="china-opp" class="section">
+                <h2 class="section-title reveal">09. 东方智慧：中国 AI 的破局与机遇</h2>
+                <div class="container-center reveal">
+                    <div class="grid-layout">
+                        <div class="card-gtc expandable-card" data-title="拓展：垂直赛道深耕" data-desc="中国在制造业、新能源汽车、自动驾驶以及医疗影像等具体领域拥有海量的高质量数据与世界上最完整的落地场景。AI大模型一旦与这些具体的工业痛点和垂类业务相结合，就能迅速从技术概念转化为实实在在的生产力，从而形成外企难以轻易复刻的行业护城河与数据壁垒。">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=500&q=80" alt="垂直赛道" class="gtc-image">
+                            <h3 style="margin-bottom: 10px; color: var(--nvidia-green);">垂直赛道深耕</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">AI在制造、医疗、新能源汽车等垂直领域的落地速度及应用深度领先全球。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                        <div class="card-gtc expandable-card" data-title="拓展：具身智能革命" data-desc="具身智能（Embodied AI）指的是拥有物理身体的人工智能（例如各类人形机器人、机器狗等）。中国不仅在大模型算法端持续发力，更拥有全球最强劲的硬件供应链、电池技术和电机智造能力。这将大幅拉低机器人的整体量产成本，加速AI从虚拟屏幕走向无人工厂与千家万户。">
+                            <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=500&q=80" alt="具身智能" class="gtc-image">
+                            <h3 style="margin-bottom: 10px; color: var(--nvidia-green);">具身智能革命</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">大模型与实体机器人的结合将加速中国智能制造的全方位硬核升级。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                        <div class="card-gtc expandable-card" data-title="拓展：开源与普惠生态" data-desc="不同于海外少数科技巨头主导的高昂闭源API调用模式，中国涌现出了大量性能卓越、对算力要求友好的开源模型（如DeepSeek、Qwen等）。这赋予了本土中小企业和高校极低的二次开发门槛。结合模型蒸馏技术与端侧部署，中国正推动AI在各类低功耗智能硬件上的全场景普惠应用。">
+                            <img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=500&q=80" alt="开源普惠" class="gtc-image">
+                            <h3 style="margin-bottom: 10px; color: var(--nvidia-green);">开源与普惠生态</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">高效率、低成本的本土化微调与开源力量为广大开发者提供了巨大的破局空间。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                    </div>
+                    <div class="expand-panel">
+                        <h3 class="panel-title" style="color: var(--nvidia-green); margin-bottom: 12px; font-size: 18px;"></h3>
+                        <p class="panel-desc" style="color: #e0e0e0; font-size: 14px; line-height: 1.7;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="japanese-ai" class="section">
+                <h2 class="section-title reveal">10. 跨界无界：人工智能与日语专业的深度融合</h2>
+                <div class="container-center reveal">
+                    <p style="color: var(--text-muted); text-align: center; max-width: 800px; margin-bottom: 30px;">
+                        语言不仅是沟通的工具，更是人类意识与文化的载体。在生成式大模型（LLM）时代，外语专业正迎来从工具性翻译向高阶多模态本地化与文化对齐的破茧重生。
+                    </p>
+                    
+                    <div class="grid-layout">
+                        <div class="card-gtc expandable-card" data-title="深度剖析：中日对比语言学与大模型对齐" data-desc="语言不仅是翻译，更是思维方式。日语拥有独特的高语境特征、内外关系意识以及错综复杂的多重敬语体系（Keigo）。机器如果仅仅进行字面翻译，往往会冒犯受众。通过引入语言学者的专业知识，将其编排融入RLHF（人类反馈强化学习），能够让大模型不仅生成“语法正确”的日语，更能输出完全符合日本社交礼仪、“得体且高情商”的文本。">
+                            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80" alt="语义映射" class="gtc-image">
+                            <h3 style="color: var(--nvidia-green); margin-bottom: 10px;">中日对比语言学与模型对齐</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">利用语言学理论优化语料库，解决日语高度复杂的敬语系统自动解析与情感微调。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                        <div class="card-gtc expandable-card" data-title="深度剖析：高精度高上下文本地化系统" data-desc="传统的机械式文本翻译已经被AI取代，但在跨国商务法律合规、顶级文学作品译介等高净值领域，机器很难自动抓取隐藏的上下文和行业专有黑话。外语专业人才正在转型为“知识架构师”，主导构建专属的RAG（检索增强生成）知识库，编写高级提示词工程（Prompt Engineering），让AI基于特定的行业背景输出精准无误的深度内容。">
+                            <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=500&q=80" alt="多模态翻译" class="gtc-image">
+                            <h3 style="color: var(--nvidia-green); margin-bottom: 10px;">高精度高上下文本地化系统</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">需要外语背景人才主导检索增强生成(RAG)与提示词工程，实现深度贴合本土习惯的转译。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout" style="margin-top: 25px;">
+                        <div class="card-gtc expandable-card" data-title="深度剖析：日本AI虚拟人与端侧伴侣" data-desc="在严重的少子高龄化和孤独经济背景下，日本社会对能够提供情绪价值的AI虚拟伴侣需求激增。一个优秀的虚拟数字人不仅需要好看的皮囊，更需要有趣的灵魂。外语专业的学生可以深度参与到这些虚拟人的“人设背景构建”、“树状情感对话逻辑设计”以及“语气词多模态微调”中去，创造出真正懂日本年轻人和长者内心、能产生深度共情的数字生命。">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80" alt="端侧陪伴" class="gtc-image">
+                            <h3 style="color: var(--nvidia-green); margin-bottom: 10px;">日本AI虚拟人与端侧伴侣</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">少子高龄化局势下，具有极高情感体验、文化同理心的智能陪伴设备正迎来爆发。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                        <div class="card-gtc expandable-card" data-title="深度剖析：日语自然语言处理 (NLP) 评测" data-desc="大语言模型的智商不应仅仅体现在处理英语任务上。日语本身包含汉字、平假名、片假名、罗马字四种文字夹杂的书写系统，且存在大量的同音异义词、省略主语习惯及文化俚语，这使得日语天然成为测试大模型全球多语言能力的极限“试金石”。精通日语句法学、语义学的外语人才，正成为各大AI公司制定大模型Benchmark（评测基准）不可或缺的核心把关人。">
+                            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=500&q=80" alt="NLP评测" class="gtc-image">
+                            <h3 style="color: var(--nvidia-green); margin-bottom: 10px;">日语自然语言处理评测指标</h3>
+                            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">精通复杂书写系统和语法结构的语言学人才，正成为大模型Benchmark与评测团队的高价值成员。</p>
+                            <div class="click-hint">点击展开科普 ↘</div>
+                        </div>
+                    </div>
+                    <div class="expand-panel">
+                        <h3 class="panel-title" style="color: var(--nvidia-green); margin-bottom: 12px; font-size: 18px;"></h3>
+                        <p class="panel-desc" style="color: #e0e0e0; font-size: 14px; line-height: 1.7;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="footer-sec" class="section" style="background: radial-gradient(circle at bottom, rgba(118, 185, 0, 0.1) 0%, var(--bg-darker) 80%);">
+                <h2 class="section-title reveal">11. 智能进化 永无止境</h2>
+                <div class="container-center reveal">
+                    <p style="font-size: 18px; line-height: 1.8; max-width: 650px; margin-bottom: 40px; color: #ccc;">
+                        正如黄仁勋在演讲中所言：“我们正处于一个新时代的起点。” 无论是技术底层的芯片重构，还是人文顶层的跨语言文化互通，智能正在赋予我们每一个人成为创造者的无限可能。
+                    </p>
+                    <p style="color: var(--nvidia-green); font-weight: bold; font-size: 14px; letter-spacing: 2px;">THANK YOU / 感谢聆听</p>
+                    <div style="margin-top: 20px; font-size: 12px; color: #444;">NVIDIA GTC Style Showcase Platform · Presenter Assignment v4.0</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        
+        let particlesArray = [];
+        const numberOfParticles = 65;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = '#76B900';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            for (let i = 0; i < particlesArray.length; i++) {
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 110) {
+                        ctx.strokeStyle = `rgba(118, 185, 0, ${0.12 - distance/110})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+
+        const logoItems = document.querySelectorAll('.logo-item');
+        const logoDetailPanel = document.getElementById('logo-detail');
+        const logoDetailTitle = document.getElementById('detail-title');
+        const logoDetailDesc = document.getElementById('detail-desc');
+
+        logoItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    logoDetailPanel.classList.remove('show');
+                    return;
+                }
+                logoItems.forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+                
+                logoDetailTitle.innerText = item.getAttribute('data-title');
+                logoDetailDesc.innerText = item.getAttribute('data-desc');
+                logoDetailPanel.classList.add('show');
+            });
+        });
+
+        const expandableCards = document.querySelectorAll('.expandable-card');
+        expandableCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const section = this.closest('.section');
+                const panel = section.querySelector('.expand-panel');
+                const titleEl = panel.querySelector('.panel-title');
+                const descEl = panel.querySelector('.panel-desc');
+
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                    panel.classList.remove('show');
+                    return;
+                }
+
+                const siblings = section.querySelectorAll('.expandable-card');
+                siblings.forEach(sib => sib.classList.remove('active'));
+
+                this.classList.add('active');
+                titleEl.innerText = this.getAttribute('data-title');
+                descEl.innerText = this.getAttribute('data-desc');
+                panel.classList.add('show');
+                
+                setTimeout(() => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+            });
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    const barFills = entry.target.querySelectorAll('.profit-bar-fill');
+                    barFills.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(num => {
+                        if (num.innerText === '0') {
+                            const target = +num.getAttribute('data-target');
+                            let current = 0;
+                            const increment = target / 50;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    num.innerText = target;
+                                    clearInterval(timer);
+                                } else {
+                                    num.innerText = Math.floor(current);
+                                }
+                            }, 25);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let currentSectionId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
